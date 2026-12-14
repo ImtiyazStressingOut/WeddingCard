@@ -79,19 +79,26 @@ function updateMusicUI(playing) {
 }
 
 /* Cover Overlay Transition */
+document.body.classList.add('cover-locked');
+
 document.getElementById('openInvitationBtn').addEventListener('click', () => {
     const cover = document.getElementById('coverOverlay');
-    cover.style.opacity = '0';
-    cover.style.transform = 'scale(1.04)';
-    cover.style.pointerEvents = 'none';
+    if (cover.classList.contains('is-opening')) return;
 
+    // 1. Trigger curtain split + card lift + main invitation reveal
+    cover.classList.add('is-opening');
+    cover.style.pointerEvents = 'none';
+    document.body.classList.remove('cover-locked');
+
+    // 2. Start background music
     startAmbientMusic();
 
+    // 3. Remove overlay after animation finishes
     setTimeout(() => {
         cover.style.display = 'none';
         triggerScrollReveal();
-    }, 850);
-});
+    }, 1150);
+});         
 
 /* CountDown Timer */
 // 02 January 2027, 11:00 AM Malaysia time (UTC+8)
@@ -234,94 +241,75 @@ function triggerScrollReveal() {
     sections.forEach(sec => observer.observe(sec));
 }
 
-/* Rose Petal Particles (#762238) */
-function initPetalParticles(canvasId, count = 22) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+/* Non-Squashing Rose Petal Spawner (#762238) */
+function initPetalParticles(containerId, count = 20) {
+    const target = document.getElementById(containerId);
+    if (!target) return;
 
-    function resize() {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
+    // Replace canvas or use container directly with a dedicated petal layer
+    let layer = target.parentElement.querySelector(`.petal-layer[data-for="${containerId}"]`);
+    if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'petal-layer';
+        layer.dataset.for = containerId;
+
+        if (target.tagName === 'CANVAS') {
+            target.style.display = 'none';
+            target.insertAdjacentElement('afterend', layer);
+        } else {
+            target.appendChild(layer);
+        }
     }
-    resize();
-    window.addEventListener('resize', resize);
+    layer.innerHTML = '';
 
-    function createPetal(randomY = true) {
-        const size = Math.random() * 6 + 7; // 7px to 13px rose petals
+    const petals = Array.from({ length: count }, () => {
+        const el = document.createElement('div');
+        el.className = 'rose-petal';
+
+        const size = Math.random() * 6 + 11; // 11px - 17px
+        el.style.width = `${size}px`;
+        el.style.height = `${Math.round(size * 1.15)}px`;
+        el.style.opacity = (Math.random() * 0.25 + 0.55).toFixed(2);
+
+        layer.appendChild(el);
+
         return {
-            x: Math.random() * canvas.width,
-            y: randomY ? Math.random() * canvas.height : -size - 10,
-            size,
-            angle: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.025,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: Math.random() * 0.5 + 0.25,
-            swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed: Math.random() * 0.015 + 0.01,
-            swayAmp: Math.random() * 0.45 + 0.2,
-            tilt: Math.random() * 0.25 + 0.72,
-            alpha: Math.random() * 0.3 + 0.45
+            el,
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: Math.random() * 0.55 + 0.3,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 1.2,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.01
         };
-    }
+    });
 
-    const petals = Array.from({ length: count }, () => createPetal(true));
+    function step() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
 
-    function drawRosePetal(p) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.scale(1, p.tilt);
-        ctx.globalAlpha = p.alpha;
-
-        const s = p.size;
-
-        // Burgundy (#762238) rose petal gradient with a softer inner sheen and deeper edge
-        const grad = ctx.createRadialGradient(0, -s * 0.15, s * 0.08, 0, 0, s);
-        grad.addColorStop(0, '#9B7C72');
-        grad.addColorStop(0.55, '#762238');
-        grad.addColorStop(1, '#641C2A');
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        // Tapered petal base curving into a heart-notched rose petal tip
-        ctx.moveTo(0, s * 0.65);
-        ctx.bezierCurveTo(-s * 0.95, s * 0.35, -s * 0.95, -s * 0.65, -s * 0.14, -s * 0.75);
-        ctx.quadraticCurveTo(0, -s * 0.62, s * 0.14, -s * 0.75);
-        ctx.bezierCurveTo(s * 0.95, -s * 0.65, s * 0.95, s * 0.35, 0, s * 0.65);
-        ctx.closePath();
-        ctx.fill();
-
-        // Subtle center petal vein
-        ctx.strokeStyle = 'rgba(68, 43, 29, 0.35)';
-        ctx.lineWidth = 0.65;
-        ctx.beginPath();
-        ctx.moveTo(0, s * 0.5);
-        ctx.quadraticCurveTo(s * 0.05, 0, 0, -s * 0.52);
-        ctx.stroke();
-
-        ctx.restore();
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        petals.forEach(p => {
-            p.swayPhase += p.swaySpeed;
-            p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+        for (const p of petals) {
+            p.sway += p.swaySpeed;
+            p.x += p.vx + Math.sin(p.sway) * 0.45;
             p.y += p.vy;
-            p.angle += p.spin;
+            p.rot += p.vRot;
 
-            if (p.y > canvas.height + 16) {
-                Object.assign(p, createPetal(false));
+            if (p.y > h + 30) {
+                p.y = -24;
+                p.x = Math.random() * w;
             }
-            if (p.x < -16) p.x = canvas.width + 16;
-            if (p.x > canvas.width + 16) p.x = -16;
+            if (p.x < -30) p.x = w + 24;
+            if (p.x > w + 30) p.x = -24;
 
-            drawRosePetal(p);
-        });
-        requestAnimationFrame(animate);
+            p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+        }
+
+        requestAnimationFrame(step);
     }
-    animate();
+
+    requestAnimationFrame(step);
 }
 
 window.onload = function () {
