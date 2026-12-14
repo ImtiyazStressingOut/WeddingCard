@@ -320,32 +320,51 @@
         </footer>
     </main>
 
-    <!-- Bottom Nav -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-3 pb-3 pt-1">
-        <div class="bg-lavenderSoft/95 backdrop-blur-md border-2 border-orchidBorder rounded-2xl shadow-[0_-6px_25px_rgba(68,43,29,0.16)] grid grid-cols-3 py-2 px-1">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-2.5 pb-3 pt-1">
+        <div class="bg-lavenderSoft/95 backdrop-blur-md border-2 border-orchidBorder rounded-2xl shadow-[0_-6px_25px_rgba(68,43,29,0.16)] grid grid-cols-5 py-2 px-0.5">
             
             <!-- Direction Button -->
             <button onclick="openModal('directionModal')" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-diamond-turn-right text-base text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[9px] uppercase tracking-wider font-semibold">Direction</span>
+                <i class="fa-solid fa-diamond-turn-right text-sm text-orchidBorder mb-1"></i>
+                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Direction</span>
             </button>
 
             <!-- Contact Button -->
             <button onclick="openModal('contactModal')" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-phone-volume text-base text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[9px] uppercase tracking-wider font-semibold">Contact</span>
+                <i class="fa-solid fa-phone-volume text-sm text-orchidBorder mb-1"></i>
+                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Contact</span>
             </button>
 
             <!-- Music Toggle Button -->
             <button id="musicToggleBtn" onclick="toggleMusic()" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
                 <div id="musicIconWrapper" class="w-5 h-5 rounded-full border border-orchidBorder flex items-center justify-center mb-0.5">
-                    <i id="musicIcon" class="fa-solid fa-music text-[10px] text-orchidBorder"></i>
+                    <i id="musicIcon" class="fa-solid fa-music text-[9px] text-orchidBorder"></i>
                 </div>
-                <span id="musicStatusText" class="font-cinzel text-[9px] uppercase tracking-wider font-semibold">Music</span>
+                <span id="musicStatusText" class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Music</span>
             </button>
+
+            <!-- RSVP Google Form Link: PUT YOUR RSVP GOOGLE FORM LINK IN href="" -->
+            <a id="rsvpFormLink"
+               href="https://forms.gle/CGC2J7mc5xHEtQkc6"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-envelope-circle-check text-sm text-orchidBorder mb-1"></i>
+                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">RSVP</span>
+            </a>
+
+            <!-- Memory Google Form Link: PUT YOUR MEMORY GOOGLE FORM LINK IN href="" -->
+            <a id="memoryFormLink"
+               href="https://forms.gle/K77b8VgKAGYCP6Dy5"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-camera-retro text-sm text-orchidBorder mb-1"></i>
+                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Memory</span>
+            </a>
+
         </div>
     </nav>
-
     <!-- Modals Button -->
 
     <!-- Backdrop Overlay -->
