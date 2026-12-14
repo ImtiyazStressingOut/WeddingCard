@@ -234,7 +234,7 @@ function triggerScrollReveal() {
     sections.forEach(sec => observer.observe(sec));
 }
 
-/* White Rose Petal Particles */
+/* Rose Petal Particles (#762238) */
 function initPetalParticles(canvasId, count = 22) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
@@ -261,7 +261,7 @@ function initPetalParticles(canvasId, count = 22) {
             swaySpeed: Math.random() * 0.015 + 0.01,
             swayAmp: Math.random() * 0.45 + 0.2,
             tilt: Math.random() * 0.25 + 0.72,
-            alpha: Math.random() * 0.35 + 0.55
+            alpha: Math.random() * 0.3 + 0.45
         };
     }
 
@@ -276,11 +276,11 @@ function initPetalParticles(canvasId, count = 22) {
 
         const s = p.size;
 
-        // Soft white rose petal gradient with warm ivory edge
+        // Burgundy (#762238) rose petal gradient with a softer inner sheen and deeper edge
         const grad = ctx.createRadialGradient(0, -s * 0.15, s * 0.08, 0, 0, s);
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.7, '#FFFDFB');
-        grad.addColorStop(1, '#F2E4D8');
+        grad.addColorStop(0, '#9B7C72');
+        grad.addColorStop(0.55, '#762238');
+        grad.addColorStop(1, '#641C2A');
 
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -293,7 +293,7 @@ function initPetalParticles(canvasId, count = 22) {
         ctx.fill();
 
         // Subtle center petal vein
-        ctx.strokeStyle = 'rgba(155, 124, 114, 0.22)';
+        ctx.strokeStyle = 'rgba(68, 43, 29, 0.35)';
         ctx.lineWidth = 0.65;
         ctx.beginPath();
         ctx.moveTo(0, s * 0.5);
