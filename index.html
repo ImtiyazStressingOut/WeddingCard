@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -19,29 +19,26 @@
             theme: {
                 extend: {
                     colors: {
-                        // Primary palette aliases
-                        burgundyDark: '#641C2A',
-                        burgundyBorder: '#762238',
-                        taupeMuted: '#9B7C72',
-                        espressoText: '#442B1D',
-                        creamBg: '#DBC7B4',
+                        // Palette taken from the reference design
+                        rose: '#B8687C',
+                        roseSoft: '#F8E7E9',
+                        roseLine: '#F0D5DB',
+                        cocoa: '#5C4438',
+                        ink: '#3E2E26',
+                        tan: '#A68B77',
+                        gold: '#C2A27B',
+                        cream: '#F8F4F1',
+                        creamLine: '#EDE6E0',
+                        pageBg: '#F7F1EC',
 
-                        // Supporting warm cream & deep burgundy shades mapped to your palette
-                        lavenderBg: '#DBC7B4',
-                        lavenderCard: '#E6D4C3',
-                        lavenderSoft: '#EFE2D5',
-                        lavenderDeep: '#C8B09A',
-                        orchidBorder: '#762238',
-                        orchidDark: '#641C2A',
-                        sageText: '#442B1D',
-                        sageDark: '#442B1D',
-                        sageLight: '#9B7C72',
-                        petalPurple: '#762238',
-                        petalLight: '#9B7C72',
+                        // Names the script.js music button relies on
+                        lavenderBg: '#F8E7E9',
+                        orchidDark: '#B8687C',
+                        sageText: '#8A7468',
                     },
                     fontFamily: {
-                        cinzel: ['"Cinzel"', 'serif'],
-                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     }
                 }
@@ -49,177 +46,189 @@
         }
     </script>
 </head>
-<body class="font-sans antialiased selection:bg-orchidBorder selection:text-white">
+<body class="font-sans antialiased selection:bg-rose selection:text-white">
 
     <!-- Opening Overlay -->
-    <div id="coverOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-lavenderDeep/95 backdrop-blur-xs transition-all duration-900 ease-in-out p-3 sm:p-5">
+    <div id="coverOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#EFE3DD]/95 backdrop-blur-xs transition-all duration-900 ease-in-out p-3 sm:p-5">
         <!-- Soft Floating Petal Particles Canvas -->
         <canvas id="coverCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
 
-        <!-- Cover Card -->
-        <div class="relative w-full max-w-[440px] max-h-[94vh] rounded-2xl bg-lavenderBg shadow-[0_18px_50px_rgba(100,28,42,0.24)] border-2 border-orchidBorder flex flex-col items-center justify-between overflow-hidden">
+        <!-- Arch Cover Card -->
+        <div class="arch-card relative w-full max-w-[340px] max-h-[94vh] overflow-y-auto bg-white px-7 pt-16 pb-9 text-center shadow-[0_18px_50px_rgba(92,68,56,0.16)]">
             
-            <!-- Wedding Card Image with Extra Top Breathing Room -->
-            <div class="relative w-full pt-6 px-3.5 overflow-hidden flex items-center justify-center bg-lavenderBg">
-                <img id="coverCardImg" 
-                     src="Template Wedding Card By Imtiyaz.png" 
-                     onerror="handleCardImgFallback(this)"
-                     alt="Template Wedding Card By Imtiyaz" 
-                     class="w-full h-auto max-h-[68vh] mt-3 object-contain block rounded-xl">
-                
-                <!-- Subtle Bottom Gradient Blend into CTA Footer -->
-                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-lavenderBg to-transparent pointer-events-none"></div>
-            </div>
+            <!-- Small sprig ornament -->
+            <svg class="w-6 h-8 mx-auto text-rose/70" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+                <path d="M12 30 V8"/>
+                <path d="M12 22 C8 21 6 18 6 15 C10 15 12 18 12 22Z"/>
+                <path d="M12 17 C16 16 18 13 18 10 C14 10 12 13 12 17Z"/>
+                <path d="M12 12 C9.5 11 9 8.5 10 6 C12 7 12.5 9.5 12 12Z"/>
+            </svg>
+
+            <p class="mt-4 font-sans text-[10px] uppercase tracking-[0.4em] text-tan">WALIMATULURUS</p>
+
+            <h2 class="font-script text-[64px] leading-[1] text-rose mt-3">Junior</h2>
+            <p class="font-script text-xl text-gold leading-none">&amp;</p>
+            <h2 class="font-script text-[64px] leading-[1] text-rose">Asyerra</h2>
+
+            <div class="w-12 h-px bg-gold/60 mx-auto my-5"></div>
+
+            <p class="font-serif text-sm font-medium tracking-[0.3em] text-ink">02 . 01 . 2027</p>
+            <p class="font-sans text-[11px] uppercase tracking-wide text-tan mt-2">DEWAN TUN HAMDAN, TAMPARULI</p>
 
             <!-- Open Invitation Button -->
-            <div class="w-full px-5 pb-5 pt-2 bg-lavenderBg text-center z-20">
-                <button id="openInvitationBtn" class="w-full py-3 px-5 rounded-full orchid-btn font-cinzel font-semibold text-xs uppercase tracking-[0.2em] shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition-transform cursor-pointer">
-                    <i class="fa-solid fa-envelope-open-text text-sm"></i>
-                    <span>OPEN INVITATION • BUKA JEMPUTAN</span>
-                </button>
-            </div>
+            <button id="openInvitationBtn" class="mt-7 w-full py-3.5 px-6 rounded-full orchid-btn font-sans font-semibold text-xs uppercase tracking-[0.2em] shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition-transform cursor-pointer">
+                <span>BUKA JEMPUTAN</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+            </button>
         </div>
     </div>
 
     <!-- mobile phone center -->
-    <main id="mainInvitation" class="relative mx-auto w-full max-w-[480px] min-h-screen bg-lavenderBg shadow-[0_0_50px_rgba(68,43,29,0.18)] border-x-2 border-orchidBorder pb-28 overflow-hidden">
+    <main id="mainInvitation" class="relative mx-auto w-full max-w-[480px] min-h-screen bg-pageBg shadow-[0_0_50px_rgba(92,68,56,0.12)] border-x border-creamLine pb-28 overflow-hidden">
         
         <!-- Subtle Floating Petal Canvas -->
         <canvas id="ambientCanvas" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] h-full pointer-events-none z-10 opacity-45"></canvas>
 
         <!-- Card Display Full -->
         <section class="relative p-4 sm:p-5">
-            <div class="relative rounded-2xl bg-lavenderCard shadow-[0_12px_35px_rgba(68,43,29,0.16)] border-2 border-orchidBorder overflow-hidden">
+            <div class="relative rounded-[28px] bg-white shadow-[0_10px_30px_rgba(92,68,56,0.08)] border border-creamLine p-2 overflow-hidden">
                 <img id="heroCardImg" 
                      src="Template Wedding Card By Imtiyaz.png" 
                      onerror="handleCardImgFallback(this)"
                      alt="Template Wedding Card By Imtiyaz" 
-                     class="w-full h-auto block object-cover">
+                     class="w-full h-auto block object-cover rounded-[22px]">
             </div>
         </section>
 
         <!-- Formal Invitation and Host -->
-        <section class="reveal-section relative py-4 px-4 sm:px-5 text-center">
-            <div class="bg-lavenderSoft rounded-2xl p-7 sm:p-8 double-orchid-frame">
-                
-                <!-- Top-Left & Bottom-Right Decorative Corner Flourishes -->
-                <svg class="w-16 h-16 text-orchidBorder/70 absolute top-1.5 left-1.5 pointer-events-none" viewBox="0 0 120 120" fill="none">
-                    <path d="M4 115 C4 55, 10 22, 35 12 C52 5, 68 12, 62 24 C57 33, 44 29, 48 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M12 95 C12 52, 24 28, 52 16 C75 6, 98 8, 114 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <polygon points="18,18 22,14 26,18 22,22" fill="currentColor"/>
-                </svg>
-                <svg class="w-16 h-16 text-orchidBorder/70 absolute bottom-1.5 right-1.5 rotate-180 pointer-events-none" viewBox="0 0 120 120" fill="none">
-                    <path d="M4 115 C4 55, 10 22, 35 12 C52 5, 68 12, 62 24 C57 33, 44 29, 48 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M12 95 C12 52, 24 28, 52 16 C75 6, 98 8, 114 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <polygon points="18,18 22,14 26,18 22,22" fill="currentColor"/>
-                </svg>
+        <section class="reveal-section relative py-3 px-4 sm:px-5 text-center">
+            <div class="bg-white rounded-[28px] border border-creamLine shadow-[0_10px_30px_rgba(92,68,56,0.08)] p-6 sm:p-7">
 
-                <p id="tplQuote" class="font-cormorant italic text-lg text-orchidDark font-medium mb-3">
-                    "THE BEST THING TO HOLD ONTO IN LIFE IS EACH OTHER"
-                </p>
-
-                <div class="w-14 h-[1px] bg-orchidBorder/60 mx-auto mb-5"></div>
-
-                <p class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-sageText/85 font-semibold mb-4">
+                <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-gold font-semibold mb-5">
                     TOGETHER WITH THEIR FAMILIES
                 </p>
 
-                <!-- Host / Parents Placeholders -->
-                <div class="space-y-3 font-cinzel text-sm sm:text-base tracking-wider text-sageDark">
-                    <div>
-                        <p id="tplHost1Father" class="font-semibold">MADJUNUN BIN IBRAHIM</p>
+                <!-- Host / Parents -->
+                <div class="space-y-2">
+                    <div class="rounded-3xl bg-cream border border-creamLine px-5 py-5">
+                        <span class="inline-block rounded-full bg-[#E9E0DA] px-4 py-1.5 font-sans text-[9px] uppercase tracking-[0.2em] font-semibold text-[#7B6256]">BRIDE'S FAMILY</span>
+                        <p id="tplHost1Father" class="font-serif text-lg font-semibold text-ink mt-3">MADJUNUN BIN IBRAHIM</p>
                     </div>
 
-                    <p class="text-xs uppercase tracking-[0.25em] text-orchidDark font-semibold py-1">
-                        &
-                    </p>
+                    <p class="font-script text-2xl text-gold leading-none">&amp;</p>
 
-                    <div>
-                        <p id="tplHost2Father" class="font-semibold">MARITIN PADTONG</p>
-                        <p class="text-xs italic font-cormorant text-sageText">&</p>
-                        <p id="tplHost2Mother" class="font-semibold">DALINA ASANG</p>
+                    <div class="rounded-3xl bg-cream border border-creamLine px-5 py-5">
+                        <span class="inline-block rounded-full bg-roseSoft px-4 py-1.5 font-sans text-[9px] uppercase tracking-[0.2em] font-semibold text-[#B06A6A]">GROOM'S FAMILY</span>
+                        <p id="tplHost2Father" class="font-serif text-lg font-semibold text-ink mt-3">MARITIN PADTONG</p>
+                        <p class="font-script text-xl text-gold leading-none my-1">&amp;</p>
+                        <p id="tplHost2Mother" class="font-serif text-lg font-semibold text-ink">DALINA ASANG</p>
                     </div>
                 </div>
 
-                <p class="mt-6 text-xs sm:text-sm leading-relaxed text-sageText font-normal px-2">
+                <p class="mt-6 text-[13px] leading-relaxed text-tan font-normal px-1">
                     Cordially request the honour of your presence at the wedding ceremony and reception of their beloved children
                 </p>
 
-                <!-- Bride & Groom Full Name Placeholders -->
-                <div class="my-6 py-4 px-3 rounded-xl bg-white/75 border border-orchidBorder/35">
-                    <h2 id="tplBrideFull" class="font-cinzel text-lg sm:text-xl font-semibold text-sageDark tracking-[0.16em]">
+                <div class="border-t border-dashed border-[#DDD2C9] my-6"></div>
+
+                <!-- Bride & Groom Full Names -->
+                <div>
+                    <h2 id="tplBrideFull" class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                        NURUL ASYERRA BINTI MADJUNUN
                     </h2>
-                    <p class="font-cormorant italic text-lg text-orchidDark my-1">&</p>
-                    <h2 id="tplGroomFull" class="font-cinzel text-lg sm:text-xl font-semibold text-sageDark tracking-[0.16em]">
+                    <p class="font-script text-3xl text-rose my-1 flex items-center justify-center gap-3">
+                        <span class="w-8 h-px bg-rose/50"></span>&amp;<span class="w-8 h-px bg-rose/50"></span>
+                    </p>
+                    <h2 id="tplGroomFull" class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                         JUNIOR JOSUAH MARITIN
                     </h2>
                 </div>
 
-                <!-- Event Details Placeholder Cards -->
-                <div class="space-y-4 mt-6 text-left bg-white/80 rounded-xl p-5 border border-orchidBorder/30">
+                <!-- Event Details -->
+                <div class="space-y-4 mt-7 text-left bg-cream rounded-3xl p-5 border border-creamLine">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-9 h-9 rounded-lg bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-9 h-9 rounded-full bg-roseSoft text-rose flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-regular fa-calendar-check"></i>
                         </div>
                         <div>
-                            <p class="text-[10px] uppercase tracking-[0.2em] text-orchidDark font-bold">DATE & DAY</p>
-                            <p id="tplDateText" class="font-cinzel text-sm font-semibold text-sageDark mt-0.5">SATURDAY, 02 JANUARY 2027</p>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">DATE & DAY</p>
+                            <p id="tplDateText" class="font-serif text-base font-semibold text-ink mt-0.5">SATURDAY, 02 JANUARY 2027</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3.5">
-                        <div class="w-9 h-9 rounded-lg bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-9 h-9 rounded-full bg-roseSoft text-rose flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-regular fa-clock"></i>
                         </div>
                         <div>
-                            <p class="text-[10px] uppercase tracking-[0.2em] text-orchidDark font-bold">TIME</p>
-                            <p id="tplTimeText" class="font-cinzel text-sm font-semibold text-sageDark mt-0.5">11:00 AM – 05:00 PM</p>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">TIME</p>
+                            <p id="tplTimeText" class="font-serif text-base font-semibold text-ink mt-0.5">11:00 AM – 05:00 PM</p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3.5">
-                        <div class="w-9 h-9 rounded-lg bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-9 h-9 rounded-full bg-roseSoft text-rose flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div>
-                            <p class="text-[10px] uppercase tracking-[0.2em] text-orchidDark font-bold">VENUE</p>
-                            <p id="tplVenueName" class="font-cinzel text-sm font-semibold text-sageDark mt-0.5">DEWAN TUN HAMDAN TAMPARULI</p>
-                            <p id="tplVenueAddress" class="text-xs text-sageText/85 leading-relaxed mt-0.5">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">VENUE</p>
+                            <p id="tplVenueName" class="font-serif text-base font-semibold text-ink mt-0.5">DEWAN TUN HAMDAN TAMPARULI</p>
+                            <p id="tplVenueAddress" class="text-xs text-tan leading-relaxed mt-0.5">
                                 DEWAN TUN HAMDAN, JALAN PEKAN TAMPARULI, 89250 TAMPARULI, SABAH, MALAYSIA
                             </p>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                               <!-- Dress Code -->
-                <div class="mt-5 rounded-xl bg-white/80 border border-orchidBorder/30 px-4 py-4">
-                    <p class="font-cinzel text-[10px] uppercase tracking-[0.2em] text-orchidDark font-bold flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-sparkles"></i>
-                        <span>DRESS CODE</span>
+        <!-- Quote / Date / Dress Code -->
+        <section class="reveal-section px-4 sm:px-5 py-3">
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Quote card -->
+                <div class="rounded-3xl bg-[#F7ECEE] border border-[#EFDDE0] p-5 flex flex-col justify-between">
+                    <svg class="w-9 h-9 text-rose/70" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <circle cx="9" cy="13" r="6.5"/>
+                        <circle cx="18" cy="11" r="6.5"/>
+                        <path d="M9 3.2 L10.6 5.2 L9 7 L7.4 5.2 Z"/>
+                    </svg>
+                    <p id="tplQuote" class="font-serif italic text-[15px] leading-snug text-[#7A4E5A] mt-4">
+                        "THE BEST THING TO HOLD ONTO IN LIFE IS EACH OTHER"
                     </p>
+                </div>
 
-                    <div class="grid grid-cols-3 gap-3 mt-4">
-                        <div class="flex flex-col items-center gap-2">
-                            <span class="w-11 h-11 rounded-full border-2 border-white shadow-md" style="background-color:#D4A5A5"></span>
-                            <div>
-                                <p class="font-cinzel text-[10px] font-semibold text-sageDark tracking-wider">BRIDE SIDE</p>
-                                <p class="font-cormorant italic text-sm text-sageText">Dusty Pink</p>
-                            </div>
+                <!-- Date box -->
+                <div class="rounded-3xl bg-white border border-creamLine shadow-[0_10px_30px_rgba(92,68,56,0.06)] px-4 py-6 text-center flex flex-col items-center justify-center">
+                    <p class="font-sans text-[9px] uppercase tracking-[0.25em] text-gold font-semibold">JANUARY 2027</p>
+                    <p class="font-serif text-5xl font-semibold text-rose leading-none my-2">02</p>
+                    <p class="font-sans text-[10px] uppercase tracking-[0.2em] text-tan">SATURDAY</p>
+                </div>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="mt-3 rounded-3xl bg-cocoa px-4 py-5 text-center">
+                <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-[#E3CDB8] font-semibold">DRESS CODE</p>
+
+                <div class="grid grid-cols-3 gap-3 mt-4">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-11 h-11 rounded-full border-2 border-white/80 shadow-md" style="background-color:#D4A5A5"></span>
+                        <div>
+                            <p class="font-sans text-[9px] font-semibold tracking-[0.15em] text-white">BRIDE SIDE</p>
+                            <p class="font-serif italic text-sm text-[#E3CDB8]">Dusty Pink</p>
                         </div>
-                        <div class="flex flex-col items-center gap-2">
-                            <span class="w-11 h-11 rounded-full border-2 border-white shadow-md" style="background-color:#C3B091"></span>
-                            <div>
-                                <p class="font-cinzel text-[10px] font-semibold text-sageDark tracking-wider">GROOM</p>
-                                <p class="font-cormorant italic text-sm text-sageText">Khaki</p>
-                            </div>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-11 h-11 rounded-full border-2 border-white/80 shadow-md" style="background-color:#C3B091"></span>
+                        <div>
+                            <p class="font-sans text-[9px] font-semibold tracking-[0.15em] text-white">GROOM</p>
+                            <p class="font-serif italic text-sm text-[#E3CDB8]">Khaki</p>
                         </div>
-                        <div class="flex flex-col items-center gap-2">
-                            <span class="w-11 h-11 rounded-full border-2 border-white shadow-md" style="background-color:#762238"></span>
-                            <div>
-                                <p class="font-cinzel text-[10px] font-semibold text-sageDark tracking-wider">FRIEND</p>
-                                <p class="font-cormorant italic text-sm text-sageText">Maroon</p>
-                            </div>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-11 h-11 rounded-full border-2 border-white/80 shadow-md" style="background-color:#762238"></span>
+                        <div>
+                            <p class="font-sans text-[9px] font-semibold tracking-[0.15em] text-white">FRIEND</p>
+                            <p class="font-serif italic text-sm text-[#E3CDB8]">Maroon</p>
                         </div>
                     </div>
                 </div>
@@ -227,39 +236,39 @@
         </section>
 
         <!-- Live CountDown and Save Date -->
-        <section class="reveal-section px-4 sm:px-5 py-4 text-center">
-            <div class="rounded-2xl bg-lavenderSoft p-6 double-orchid-frame">
-                <p class="font-cinzel text-[10px] uppercase tracking-[0.25em] text-orchidDark">COUNTING DOWN TO 02 JANUARY 2027</p>
-                <h3 class="font-cinzel text-xl font-semibold text-sageDark tracking-[0.18em] mt-1 mb-5">SAVE THE DATE</h3>
+        <section class="reveal-section px-4 sm:px-5 py-3 text-center">
+            <div class="rounded-[28px] bg-white border border-creamLine shadow-[0_10px_30px_rgba(92,68,56,0.08)] p-6">
+                <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">COUNTING DOWN TO 02 JANUARY 2027</p>
+                <h3 class="font-serif italic text-2xl font-medium text-ink mt-1.5 mb-5">Save the Date</h3>
 
                 <!-- 4-Box Countdown Grid -->
                 <div class="grid grid-cols-4 gap-2.5 mb-6" id="countdownGrid">
-                    <div class="bg-white/85 border border-orchidBorder/45 rounded-xl py-3 px-1.5">
-                        <span id="cdDays" class="font-cinzel text-2xl font-bold text-sageDark block">00</span>
-                        <span class="text-[9px] uppercase tracking-widest text-orchidDark font-semibold">DAYS</span>
+                    <div class="bg-cream border border-creamLine rounded-2xl py-3.5 px-1.5">
+                        <span id="cdDays" class="font-serif text-3xl font-semibold text-rose block leading-none mb-1.5">00</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gold font-semibold">DAYS</span>
                     </div>
-                    <div class="bg-white/85 border border-orchidBorder/45 rounded-xl py-3 px-1.5">
-                        <span id="cdHours" class="font-cinzel text-2xl font-bold text-sageDark block">00</span>
-                        <span class="text-[9px] uppercase tracking-widest text-orchidDark font-semibold">HOURS</span>
+                    <div class="bg-cream border border-creamLine rounded-2xl py-3.5 px-1.5">
+                        <span id="cdHours" class="font-serif text-3xl font-semibold text-rose block leading-none mb-1.5">00</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gold font-semibold">HOURS</span>
                     </div>
-                    <div class="bg-white/85 border border-orchidBorder/45 rounded-xl py-3 px-1.5">
-                        <span id="cdMinutes" class="font-cinzel text-2xl font-bold text-sageDark block">00</span>
-                        <span class="text-[9px] uppercase tracking-widest text-orchidDark font-semibold">MINS</span>
+                    <div class="bg-cream border border-creamLine rounded-2xl py-3.5 px-1.5">
+                        <span id="cdMinutes" class="font-serif text-3xl font-semibold text-rose block leading-none mb-1.5">00</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gold font-semibold">MINS</span>
                     </div>
-                    <div class="bg-white/85 border border-orchidBorder/45 rounded-xl py-3 px-1.5">
-                        <span id="cdSeconds" class="font-cinzel text-2xl font-bold text-sageDark block">00</span>
-                        <span class="text-[9px] uppercase tracking-widest text-orchidDark font-semibold">SECS</span>
+                    <div class="bg-cream border border-creamLine rounded-2xl py-3.5 px-1.5">
+                        <span id="cdSeconds" class="font-serif text-3xl font-semibold text-rose block leading-none mb-1.5">00</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gold font-semibold">SECS</span>
                     </div>
                 </div>
 
                 <!-- Save The Date Actions -->
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button id="downloadIcsBtn" class="flex-1 py-3 px-4 rounded-xl orchid-btn font-cinzel font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition cursor-pointer">
+                    <button id="downloadIcsBtn" class="flex-1 py-3.5 px-4 rounded-full orchid-btn font-sans font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition cursor-pointer">
                         <i class="fa-solid fa-calendar-plus"></i>
                         <span>ADD TO CALENDAR</span>
                     </button>
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Nurul+Asyerra+%26+Junior+Josuah&dates=20270102T030000Z/20270102T090000Z&details=Kindly+join+us+for+the+wedding+of+Nurul+Asyerra+%26+Junior+Josuah.&location=Dewan+Tun+Hamdan+Tamparuli,+Jalan+Pekan+Tamparuli,+89250+Tamparuli,+Sabah,+Malaysia" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-white border border-orchidBorder/50 text-sageDark hover:bg-lavenderBg font-cinzel font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition">
-                        <i class="fa-brands fa-google text-orchidDark"></i>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Nurul+Asyerra+%26+Junior+Josuah&dates=20270102T030000Z/20270102T090000Z&details=Kindly+join+us+for+the+wedding+of+Nurul+Asyerra+%26+Junior+Josuah.&location=Dewan+Tun+Hamdan+Tamparuli,+Jalan+Pekan+Tamparuli,+89250+Tamparuli,+Sabah,+Malaysia" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-4 rounded-full bg-white border border-[#DDD2C9] text-cocoa hover:bg-cream font-sans font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-google text-rose"></i>
                         <span>GOOGLE CALENDAR</span>
                     </a>
                 </div>
@@ -267,100 +276,101 @@
         </section>
 
         <!-- Share Your Memory With Us (QR Placeholder) -->
-        <section class="reveal-section px-4 sm:px-5 py-4 text-center">
-            <div class="bg-lavenderSoft rounded-2xl p-6 double-orchid-frame">
-                <p class="font-cinzel text-[10px] uppercase tracking-[0.25em] text-orchidDark">MEMORIES & PHOTOS</p>
-                <h3 class="font-cinzel text-xl font-semibold text-sageDark tracking-[0.18em] mt-1 mb-2">SHARE YOUR MEMORY WITH US</h3>
-                <p class="text-xs text-sageText leading-relaxed mb-5 px-2">
+        <section class="reveal-section px-4 sm:px-5 py-3 text-center">
+            <div class="bg-white rounded-[28px] border border-creamLine shadow-[0_10px_30px_rgba(92,68,56,0.08)] p-6">
+                <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">MEMORIES & PHOTOS</p>
+                <h3 class="font-serif italic text-2xl font-medium text-ink mt-1.5 mb-2">Share Your Memory With Us</h3>
+                <p class="text-xs text-tan leading-relaxed mb-5 px-2">
                     Scan the QR code below to upload and share your favourite photos and moments with us
                 </p>
 
                 <!-- Memory QR Code Image Placeholder -->
-                <div class="mx-auto w-48 h-48 sm:w-52 sm:h-52 rounded-2xl bg-white p-3 border-2 border-orchidBorder/50 shadow-inner flex items-center justify-center">
+                <div class="mx-auto w-48 h-48 sm:w-52 sm:h-52 rounded-3xl bg-white p-3 border border-creamLine shadow-[0_6px_20px_rgba(92,68,56,0.08)] flex items-center justify-center">
                     <img id="memoryQrImg"
                          src="qrcode_441231686_3233d2f988044a4ec492e8d360dbaf44 (1).png"
                          alt="Share Your Memory QR Code Placeholder"
                          class="w-full h-full object-contain rounded-xl">
                 </div>
 
-                <p class="mt-3 font-cinzel text-[10px] uppercase tracking-[0.2em] text-taupeMuted font-semibold">
+                <p class="mt-3 font-sans text-[10px] uppercase tracking-[0.2em] text-tan font-semibold">
                     QR CODE PLACEHOLDER
                 </p>
             </div>
         </section>
 
         <!-- RSVP QR Code Placeholder -->
-        <section class="reveal-section px-4 sm:px-5 py-4 text-center">
-            <div class="bg-lavenderSoft rounded-2xl p-6 double-orchid-frame">
-                <p class="font-cinzel text-[10px] uppercase tracking-[0.25em] text-orchidDark">GUEST ATTENDANCE</p>
-                <h3 class="font-cinzel text-xl font-semibold text-sageDark tracking-[0.18em] mt-1 mb-2">RSVP</h3>
-                <p class="text-xs text-sageText leading-relaxed mb-5 px-2">
+        <section class="reveal-section px-4 sm:px-5 py-3 text-center">
+            <div class="bg-white rounded-[28px] border border-creamLine shadow-[0_10px_30px_rgba(92,68,56,0.08)] p-6">
+                <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">GUEST ATTENDANCE</p>
+                <h3 class="font-serif italic text-2xl font-medium text-ink mt-1.5 mb-2">RSVP</h3>
+                <p class="text-xs text-tan leading-relaxed mb-5 px-2">
                     Scan the QR code below to confirm your attendance for our special day
                 </p>
 
                 <!-- RSVP QR Code Image Placeholder -->
-                <div class="mx-auto w-48 h-48 sm:w-52 sm:h-52 rounded-2xl bg-white p-3 border-2 border-orchidBorder/50 shadow-inner flex items-center justify-center">
+                <div class="mx-auto w-48 h-48 sm:w-52 sm:h-52 rounded-3xl bg-white p-3 border border-creamLine shadow-[0_6px_20px_rgba(92,68,56,0.08)] flex items-center justify-center">
                     <img id="rsvpQrImg"
                          src="WhatsApp Image 2026-12-14 at 3.38.32 PM.jpeg"
                          alt="RSVP QR Code Placeholder"
                          class="w-full h-full object-contain rounded-xl">
                 </div>
 
-                <p class="mt-3 font-cinzel text-[10px] uppercase tracking-[0.2em] text-taupeMuted font-semibold">
+                <p class="mt-3 font-sans text-[10px] uppercase tracking-[0.2em] text-tan font-semibold">
                     QR CODE PLACEHOLDER
                 </p>
             </div>
         </section>
 
         <!-- Footer Signature -->
-        <footer class="text-center px-6 pt-4 pb-6 text-sageText text-xs">
-            <div class="w-16 h-[1px] bg-orchidBorder/40 mx-auto mb-4"></div>
-            <p class="font-cormorant italic text-base text-sageDark">Thank you for your prayers and presence</p>
-            <p id="tplHashtag" class="mt-1.5 font-cinzel text-[10px] uppercase tracking-[0.25em] text-orchidDark">#ASYERRA & JUNIOR 2026</p>
+        <footer class="text-center px-6 pt-6 pb-6">
+            <p class="font-script text-5xl text-rose leading-tight">Junior &amp; Asyerra</p>
+            <p class="font-serif italic text-base text-ink mt-2">Thank you for your prayers and presence</p>
+            <p id="tplHashtag" class="mt-2 font-sans text-[10px] uppercase tracking-[0.3em] text-gold">#ASYERRA & JUNIOR 2026</p>
         </footer>
     </main>
 
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-2.5 pb-3 pt-1">
-        <div class="bg-lavenderSoft/95 backdrop-blur-md border-2 border-orchidBorder rounded-2xl shadow-[0_-6px_25px_rgba(68,43,29,0.16)] grid grid-cols-5 py-2 px-0.5">
+    <!-- Floating Bottom Nav -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-4 pb-4 pt-1">
+        <div class="bg-white/95 backdrop-blur-md border border-creamLine rounded-full shadow-[0_10px_30px_rgba(92,68,56,0.16)] grid grid-cols-5 py-2.5 px-1">
             
             <!-- Direction Button -->
-            <button onclick="openModal('directionModal')" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-diamond-turn-right text-sm text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Direction</span>
+            <button onclick="openModal('directionModal')" class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-location-dot text-base mb-1"></i>
+                <span class="font-sans text-[10px] tracking-wide font-medium">Direction</span>
             </button>
 
             <!-- Contact Button -->
-            <button onclick="openModal('contactModal')" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-phone-volume text-sm text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Contact</span>
+            <button onclick="openModal('contactModal')" class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-base mb-1"></i>
+                <span class="font-sans text-[10px] tracking-wide font-medium">Contact</span>
             </button>
 
             <!-- Music Toggle Button -->
-            <button id="musicToggleBtn" onclick="toggleMusic()" class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <div id="musicIconWrapper" class="w-5 h-5 rounded-full border border-orchidBorder flex items-center justify-center mb-0.5">
-                    <i id="musicIcon" class="fa-solid fa-music text-[9px] text-orchidBorder"></i>
+            <button id="musicToggleBtn" onclick="toggleMusic()" class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <div id="musicIconWrapper" class="w-5 h-5 rounded-full flex items-center justify-center mb-1">
+                    <i id="musicIcon" class="fa-solid fa-music text-[12px] text-cocoa"></i>
                 </div>
-                <span id="musicStatusText" class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Music</span>
+                <span id="musicStatusText" class="font-sans text-[10px] tracking-wide font-medium">Music</span>
             </button>
 
-            <!-- RSVP Google Form Link: PUT YOUR RSVP GOOGLE FORM LINK IN href="" -->
+            <!-- RSVP Google Form Link -->
             <a id="rsvpFormLink"
                href="https://forms.gle/CGC2J7mc5xHEtQkc6"
                target="_blank"
                rel="noopener noreferrer"
-               class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-envelope-circle-check text-sm text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">RSVP</span>
+               class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <i class="fa-regular fa-envelope text-base mb-1"></i>
+                <span class="font-sans text-[10px] tracking-wide font-medium">RSVP</span>
             </a>
 
-            <!-- Memory Google Form Link: PUT YOUR MEMORY GOOGLE FORM LINK IN href="" -->
+            <!-- Memory Google Form Link -->
             <a id="memoryFormLink"
                href="https://forms.gle/K77b8VgKAGYCP6Dy5"
                target="_blank"
                rel="noopener noreferrer"
-               class="flex flex-col items-center justify-center py-1 text-sageDark hover:text-orchidDark active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-camera-retro text-sm text-orchidBorder mb-1"></i>
-                <span class="font-cinzel text-[8px] uppercase tracking-wider font-semibold">Memory</span>
+               class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-camera text-base mb-1"></i>
+                <span class="font-sans text-[10px] tracking-wide font-medium">Memory</span>
             </a>
 
         </div>
@@ -368,33 +378,33 @@
     <!-- Modals Button -->
 
     <!-- Backdrop Overlay -->
-    <div id="modalBackdrop" onclick="closeAllModals()" class="fixed inset-0 bg-orchidDark/35 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="modalBackdrop" onclick="closeAllModals()" class="fixed inset-0 bg-ink/35 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
 
     <!-- Direction modal -->
     <div id="directionModal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 hidden translate-y-full transition-transform duration-300">
-        <div class="bg-lavenderSoft border-t-2 border-x-2 border-orchidBorder rounded-t-3xl p-6 text-center shadow-2xl">
-            <div class="w-12 h-1 bg-orchidBorder/40 rounded-full mx-auto mb-4"></div>
-            <h4 class="font-cinzel text-lg font-bold text-sageDark tracking-wider mb-1">VENUE LOCATION</h4>
-            <p id="modalVenueName" class="font-cinzel text-sm text-orchidDark font-semibold">DEWAN TUN HAMDAN TAMPARULI</p>
-            <p id="modalVenueAddress" class="font-cinzel text-[11px] text-sageText tracking-wider mt-1 mb-5 px-3">
+        <div class="bg-white border-t border-x border-creamLine rounded-t-[2rem] p-6 text-center shadow-2xl">
+            <div class="w-12 h-1 bg-[#DDD2C9] rounded-full mx-auto mb-5"></div>
+            <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">VENUE LOCATION</p>
+            <p id="modalVenueName" class="font-serif text-xl text-ink font-semibold mt-1.5">DEWAN TUN HAMDAN TAMPARULI</p>
+            <p id="modalVenueAddress" class="font-sans text-[11px] text-tan leading-relaxed mt-1 mb-5 px-3">
                 DEWAN TUN HAMDAN, JALAN PEKAN TAMPARULI, 89250 TAMPARULI, SABAH, MALAYSIA
             </p>
 
             <div class="grid grid-cols-2 gap-3 mb-3.5">
                 <a href="https://maps.app.goo.gl/j4Tv5DbfsWB36MpD6" target="_blank" rel="noopener noreferrer" 
-                   class="py-3 px-4 rounded-xl bg-white border border-orchidBorder/45 hover:bg-lavenderBg flex flex-col items-center gap-1.5 transition">
-                    <i class="fa-solid fa-map-location-dot text-xl text-orchidBorder"></i>
-                    <span class="font-cinzel text-[11px] font-semibold text-sageDark">GOOGLE MAPS</span>
+                   class="py-3.5 px-4 rounded-2xl bg-cream border border-creamLine hover:bg-roseSoft flex flex-col items-center gap-1.5 transition">
+                    <i class="fa-solid fa-map-location-dot text-xl text-rose"></i>
+                    <span class="font-sans text-[11px] font-semibold tracking-wider text-cocoa">GOOGLE MAPS</span>
                 </a>
                 <a href="https://waze.com/ul/hw94dvtpvr" target="_blank" rel="noopener noreferrer" 
-                   class="py-3 px-4 rounded-xl bg-white border border-orchidBorder/45 hover:bg-lavenderBg flex flex-col items-center gap-1.5 transition">
-                    <i class="fa-brands fa-waze text-xl text-orchidBorder"></i>
-                    <span class="font-cinzel text-[11px] font-semibold text-sageDark">WAZE</span>
+                   class="py-3.5 px-4 rounded-2xl bg-cream border border-creamLine hover:bg-roseSoft flex flex-col items-center gap-1.5 transition">
+                    <i class="fa-brands fa-waze text-xl text-rose"></i>
+                    <span class="font-sans text-[11px] font-semibold tracking-wider text-cocoa">WAZE</span>
                 </a>
             </div>
 
-            <button onclick="copyAddress()" class="w-full py-2.5 rounded-xl bg-white/80 border border-orchidBorder/35 hover:bg-white text-sageDark font-cinzel text-[11px] font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
-                <i class="fa-regular fa-copy text-orchidDark"></i>
+            <button onclick="copyAddress()" class="w-full py-3 rounded-full bg-white border border-[#DDD2C9] hover:bg-cream text-cocoa font-sans text-[11px] font-semibold tracking-wider flex items-center justify-center gap-2 transition cursor-pointer">
+                <i class="fa-regular fa-copy text-rose"></i>
                 <span>COPY FULL ADDRESS</span>
             </button>
         </div>
@@ -402,55 +412,55 @@
 
     <!-- contact modal -->
     <div id="contactModal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 hidden translate-y-full transition-transform duration-300">
-        <div class="bg-lavenderSoft border-t-2 border-x-2 border-orchidBorder rounded-t-3xl p-6 shadow-2xl">
-            <div class="w-12 h-1 bg-orchidBorder/40 rounded-full mx-auto mb-4"></div>
-            <h4 class="font-cinzel text-lg font-bold text-sageDark text-center tracking-wider mb-1">FAMILY CONTACTS</h4>
-            <p class="text-xs text-sageText text-center mb-5">Tap to call or message via WhatsApp</p>
+        <div class="bg-white border-t border-x border-creamLine rounded-t-[2rem] p-6 shadow-2xl">
+            <div class="w-12 h-1 bg-[#DDD2C9] rounded-full mx-auto mb-5"></div>
+            <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-semibold text-center">FAMILY CONTACTS</p>
+            <p class="font-serif italic text-lg text-ink text-center mt-1 mb-5">Tap to call or message via WhatsApp</p>
 
             <div class="space-y-2.5">
-                <!-- Contact Placeholder 1 -->
-                <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/85 border border-orchidBorder/35">
+                <!-- Contact 1 -->
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-cream border border-creamLine">
                     <div>
-                        <p class="font-cinzel font-semibold text-xs text-sageDark">JUNIOR</p>
-                        <p class="text-[11px] text-orchidDark">GROOM • 011-1422 5332</p>
+                        <p class="font-serif font-semibold text-lg text-ink leading-tight">JUNIOR</p>
+                        <p class="font-sans text-[11px] text-gold">GROOM • 011-1422 5332</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <a href="tel:+601114225332" class="w-9 h-9 rounded-full bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center hover:bg-orchidBorder hover:text-white transition">
+                        <a href="tel:+601114225332" class="w-9 h-9 rounded-full bg-white border border-[#DDD2C9] text-cocoa flex items-center justify-center hover:bg-roseSoft transition">
                             <i class="fa-solid fa-phone text-xs"></i>
                         </a>
-                        <a href="https://wa.me/601114225332" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-orchidDark text-white flex items-center justify-center hover:bg-orchidBorder transition">
+                        <a href="https://wa.me/601114225332" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-rose text-white flex items-center justify-center hover:bg-[#A55A6E] transition">
                             <i class="fa-brands fa-whatsapp text-base"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Contact Placeholder 2 -->
-                <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/85 border border-orchidBorder/35">
+                <!-- Contact 2 -->
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-cream border border-creamLine">
                     <div>
-                        <p class="font-cinzel font-semibold text-xs text-sageDark">ASYERRA</p>
-                        <p class="text-[11px] text-orchidDark">BRIDE • 012 816 7446</p>
+                        <p class="font-serif font-semibold text-lg text-ink leading-tight">ASYERRA</p>
+                        <p class="font-sans text-[11px] text-gold">BRIDE • 012 816 7446</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <a href="tel:+60128167446" class="w-9 h-9 rounded-full bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center hover:bg-orchidBorder hover:text-white transition">
+                        <a href="tel:+60128167446" class="w-9 h-9 rounded-full bg-white border border-[#DDD2C9] text-cocoa flex items-center justify-center hover:bg-roseSoft transition">
                             <i class="fa-solid fa-phone text-xs"></i>
                         </a>
-                        <a href="https://wa.me/60128167446" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-orchidDark text-white flex items-center justify-center hover:bg-orchidBorder transition">
+                        <a href="https://wa.me/60128167446" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-rose text-white flex items-center justify-center hover:bg-[#A55A6E] transition">
                             <i class="fa-brands fa-whatsapp text-base"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Contact Placeholder 3 -->
-                <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/85 border border-orchidBorder/35">
+                <!-- Contact 3 -->
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-cream border border-creamLine">
                     <div>
-                        <p class="font-cinzel font-semibold text-xs text-sageDark">MADJUNUN</p>
-                        <p class="text-[11px] text-orchidDark">BRIDE'S FATHER • 010-910 5717</p>
+                        <p class="font-serif font-semibold text-lg text-ink leading-tight">MADJUNUN</p>
+                        <p class="font-sans text-[11px] text-gold">BRIDE'S FATHER • 010-910 5717</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <a href="tel:+60109105717" class="w-9 h-9 rounded-full bg-lavenderBg border border-orchidBorder/40 text-orchidDark flex items-center justify-center hover:bg-orchidBorder hover:text-white transition">
+                        <a href="tel:+60109105717" class="w-9 h-9 rounded-full bg-white border border-[#DDD2C9] text-cocoa flex items-center justify-center hover:bg-roseSoft transition">
                             <i class="fa-solid fa-phone text-xs"></i>
                         </a>
-                        <a href="https://wa.me/60109105717" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-orchidDark text-white flex items-center justify-center hover:bg-orchidBorder transition">
+                        <a href="https://wa.me/60109105717" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-rose text-white flex items-center justify-center hover:bg-[#A55A6E] transition">
                             <i class="fa-brands fa-whatsapp text-base"></i>
                         </a>
                     </div>
@@ -461,16 +471,16 @@
 
     <!-- photo lightbox modal -->
     <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/80 hidden flex-col items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-lavenderSoft border-2 border-orchidBorder text-sageDark flex items-center justify-center text-lg cursor-pointer">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white border border-creamLine text-cocoa flex items-center justify-center text-lg cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        <img id="lightboxImg" src="" alt="Enlarged Placeholder" class="max-h-[75vh] max-w-full rounded-2xl border-2 border-orchidBorder shadow-2xl object-contain bg-lavenderBg">
-        <p id="lightboxCaption" class="font-cinzel text-sm text-white tracking-widest mt-4"></p>
+        <img id="lightboxImg" src="" alt="Enlarged Placeholder" class="max-h-[75vh] max-w-full rounded-3xl border border-creamLine shadow-2xl object-contain bg-pageBg">
+        <p id="lightboxCaption" class="font-serif italic text-base text-white tracking-widest mt-4"></p>
     </div>
 
     <!-- floating toast -->
-    <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-white border-2 border-orchidBorder text-sageDark px-5 py-2.5 rounded-full shadow-xl text-xs font-cinzel font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
-        <i class="fa-solid fa-circle-check text-orchidBorder text-sm"></i>
+    <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-white border border-creamLine text-cocoa px-5 py-2.5 rounded-full shadow-xl text-xs font-sans font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+        <i class="fa-solid fa-circle-check text-rose text-sm"></i>
         <span id="toastText">Notification</span>
     </div>
     <script src="script.js"></script>
