@@ -151,22 +151,6 @@ document.getElementById('downloadIcsBtn').addEventListener('click', () => {
     showToast('Calendar invite (.ics) downloaded!');
 });
 
-/* Photo Lightbox Logic */
-const galleryItems = [
-    { src: 'https://placehold.co/600x750/DBC7B4/442B1D?text=PHOTO+1', caption: 'PHOTO CAPTION 1' },
-    { src: 'https://placehold.co/600x750/E6D4C3/641C2A?text=PHOTO+2', caption: 'PHOTO CAPTION 2' },
-    { src: 'https://placehold.co/600x750/E6D4C3/641C2A?text=PHOTO+3', caption: 'PHOTO CAPTION 3' },
-    { src: 'https://placehold.co/600x750/DBC7B4/442B1D?text=PHOTO+4', caption: 'PHOTO CAPTION 4' }
-];
-
-function openLightbox(index) {
-    const modal = document.getElementById('lightboxModal');
-    document.getElementById('lightboxImg').src = galleryItems[index].src;
-    document.getElementById('lightboxCaption').textContent = galleryItems[index].caption;
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-}
-
 function closeLightbox() {
     const modal = document.getElementById('lightboxModal');
     modal.classList.add('hidden');
