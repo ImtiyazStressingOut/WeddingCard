@@ -75,3 +75,88 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #B8687C;
 }
+
+/* Smooth Cover Overlay & Curtain Split */
+#coverOverlay {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+                visibility 0.85s ease 0.35s;
+}
+#coverOverlay.is-opening {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.cover-curtain-left,
+.cover-curtain-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: linear-gradient(135deg, #EFE2D5 0%, #DBC7B4 100%);
+    z-index: 15;
+    transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+.cover-curtain-left {
+    left: 0;
+    border-right: 1px solid rgba(118, 34, 56, 0.25);
+}
+.cover-curtain-right {
+    right: 0;
+    border-left: 1px solid rgba(118, 34, 56, 0.25);
+}
+
+#coverOverlay.is-opening .cover-curtain-left {
+    transform: translateX(-102%);
+}
+#coverOverlay.is-opening .cover-curtain-right {
+    transform: translateX(102%);
+}
+
+/* Cover card lifts and fades smoothly as curtains part */
+#coverOverlay .cover-card-shell {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 20;
+}
+#coverOverlay.is-opening .cover-card-shell {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+}
+
+/* Main invitation eases in gently underneath */
+#mainInvitation {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+body.cover-locked #mainInvitation {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+}
+/* Non-squashing CSS Rose Petals (#762238) */
+.petal-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 15;
+}
+#coverOverlay .petal-layer {
+    position: absolute;
+    z-index: 10;
+}
+
+.rose-petal {
+    position: absolute;
+    top: -30px;
+    border-radius: 80% 25% 75% 45% / 75% 55% 35% 65%;
+    background: radial-gradient(circle at 30% 25%, #9B7C72 0%, #762238 58%, #641C2A 100%);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(68, 43, 29, 0.14);
+    will-change: transform;
+}
