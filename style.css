@@ -1,69 +1,71 @@
 body {
-            background-color: #eed4fa;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
-                radial-gradient(rgba(163, 94, 201, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 18px 18px;
-            color: #6a7a52;
-            overflow-x: hidden;
-        }
-        /* ignore this comment i just want it to build and deploy */
-        /* Double Orchid Border Frame matching reference image */
-        .double-orchid-frame {
-            border: 2px solid #a35ec9;
-            box-shadow: 0 12px 35px rgba(136, 71, 173, 0.14);
-            position: relative;
-        }
-        .double-orchid-frame::before {
-            content: "";
-            position: absolute;
-            inset: 4px;
-            border: 1px solid rgba(163, 94, 201, 0.65);
-            pointer-events: none;
-            border-radius: inherit;
-            z-index: 5;
-        }
+        background-color: #DBC7B4;
+        background-image:
+            radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 65%),
+            radial-gradient(rgba(118, 34, 56, 0.08) 1px, transparent 1px);
+        background-size: 100% 100%, 18px 18px;
+        color: #442B1D;
+        overflow-x: hidden;
+    }
 
-        
-        .orchid-btn {
-            background: linear-gradient(135deg, #a35ec9 0%, #8847ad 100%);
-            color: #ffffff;
-            transition: all 0.35s ease;
-        }
-        .orchid-btn:hover {
-            background: linear-gradient(135deg, #934eb9 0%, #763a99 100%);
-            box-shadow: 0 6px 20px rgba(163, 94, 201, 0.35);
-        }
+    /* Double Burgundy Border Frame */
+    .double-orchid-frame {
+        border: 2px solid #762238;
+        box-shadow: 0 12px 35px rgba(68, 43, 29, 0.16);
+        position: relative;
+    }
+    .double-orchid-frame::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid #9B7C72;
+        pointer-events: none;
+        border-radius: inherit;
+        z-index: 5;
+    }
 
-        /*music disc animation*/
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .animate-spin-slow {
-            animation: spinSlow 6s linear infinite;
-        }
+    .orchid-btn {
+        background: linear-gradient(135deg, #9B7C72 0%, #762238 100%);
+        color: #FFFFFF;
+        transition: all 0.35s ease;
+    }
+    .orchid-btn:hover {
+        background: linear-gradient(135deg, #762238 0%, #641C2A 100%);
+        box-shadow: 0 6px 20px rgba(100, 28, 42, 0.32);
+    }
 
-        /* Scroll Reveal Animation */
-        .reveal-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* Music disc animation */
+    @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+        animation: spinSlow 6s linear infinite;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f6e1ff;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #a35ec9;
-            border-radius: 10px;
-        }
+    /* Scroll Reveal Animation */
+    .reveal-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #DBC7B4;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #9B7C72;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #762238;
+    }
