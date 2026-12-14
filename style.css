@@ -1,71 +1,77 @@
 body {
-        background-color: #DBC7B4;
-        background-image:
-            radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 65%),
-            radial-gradient(rgba(118, 34, 56, 0.08) 1px, transparent 1px);
-        background-size: 100% 100%, 18px 18px;
-        color: #442B1D;
-        overflow-x: hidden;
-    }
+    background-color: #EFE6E0;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
+        radial-gradient(rgba(184, 104, 124, 0.06) 1px, transparent 1px);
+    background-size: 100% 100%, 18px 18px;
+    color: #3E2E26;
+    overflow-x: hidden;
+}
 
-    /* Double Burgundy Border Frame */
-    .double-orchid-frame {
-        border: 2px solid #762238;
-        box-shadow: 0 12px 35px rgba(68, 43, 29, 0.16);
-        position: relative;
-    }
-    .double-orchid-frame::before {
-        content: "";
-        position: absolute;
-        inset: 4px;
-        border: 1px solid #9B7C72;
-        pointer-events: none;
-        border-radius: inherit;
-        z-index: 5;
-    }
+/* Arch-shaped cover card (opening overlay) */
+.arch-card {
+    border-radius: 170px 170px 32px 32px;
+    position: relative;
+}
+.arch-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #F0D5DB;
+    border-radius: 160px 160px 24px 24px;
+    pointer-events: none;
+}
 
-    .orchid-btn {
-        background: linear-gradient(135deg, #9B7C72 0%, #762238 100%);
-        color: #FFFFFF;
-        transition: all 0.35s ease;
-    }
-    .orchid-btn:hover {
-        background: linear-gradient(135deg, #762238 0%, #641C2A 100%);
-        box-shadow: 0 6px 20px rgba(100, 28, 42, 0.32);
-    }
+/* Soft double-line frame, kept for cards that want it */
+.double-orchid-frame {
+    border: 1px solid #EDE6E0;
+    box-shadow: 0 10px 30px rgba(92, 68, 56, 0.08);
+    position: relative;
+}
 
-    /* Music disc animation */
-    @keyframes spinSlow {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
-    .animate-spin-slow {
-        animation: spinSlow 6s linear infinite;
-    }
+/* Primary button: deep cocoa pill */
+.orchid-btn {
+    background: #5C4438;
+    color: #FFFFFF;
+    transition: all 0.35s ease;
+}
+.orchid-btn:hover {
+    background: #4A352B;
+    box-shadow: 0 6px 20px rgba(92, 68, 56, 0.28);
+}
 
-    /* Scroll Reveal Animation */
-    .reveal-section {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-section.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Music disc animation */
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spinSlow 6s linear infinite;
+}
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-        width: 5px;
-        height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-        background: #DBC7B4;
-    }
-    ::-webkit-scrollbar-thumb {
-        background: #9B7C72;
-        border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-        background: #762238;
-    }
+/* Scroll Reveal Animation */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #EFE6E0;
+}
+::-webkit-scrollbar-thumb {
+    background: #A68B77;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #B8687C;
+}
