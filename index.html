@@ -49,12 +49,16 @@
 <body class="font-sans antialiased selection:bg-rose selection:text-white">
 
     <!-- Opening Overlay -->
-    <div id="coverOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#EFE3DD]/95 backdrop-blur-xs transition-all duration-900 ease-in-out p-3 sm:p-5">
+    <div id="coverOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#EFE3DD]/95 backdrop-blur-xs p-3 sm:p-5 overflow-hidden">
+        <!-- Double-Door Curtain Panels -->
+        <div class="cover-curtain-left"></div>
+        <div class="cover-curtain-right"></div>
+
         <!-- Soft Floating Petal Particles Canvas -->
-        <canvas id="coverCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+        <canvas id="coverCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65 z-10"></canvas>
 
         <!-- Arch Cover Card -->
-        <div class="arch-card relative w-full max-w-[340px] max-h-[94vh] overflow-y-auto bg-white px-7 pt-16 pb-9 text-center shadow-[0_18px_50px_rgba(92,68,56,0.16)]">
+        <div class="cover-card-shell arch-card relative z-20 w-full max-w-[340px] max-h-[94vh] overflow-y-auto bg-white px-7 pt-16 pb-9 text-center shadow-[0_18px_50px_rgba(92,68,56,0.16)]">
             
             <!-- Small sprig ornament -->
             <svg class="w-6 h-8 mx-auto text-rose/70" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
@@ -67,7 +71,7 @@
             <p class="mt-4 font-sans text-[10px] uppercase tracking-[0.4em] text-tan">WALIMATULURUS</p>
 
             <h2 class="font-script text-[64px] leading-[1] text-rose mt-3">Junior</h2>
-            <p class="font-script text-xl text-gold leading-none">&amp;</p>
+            <p class="font-script text-xl text-gold leading-none">&</p>
             <h2 class="font-script text-[64px] leading-[1] text-rose">Asyerra</h2>
 
             <div class="w-12 h-px bg-gold/60 mx-auto my-5"></div>
