@@ -96,7 +96,8 @@ function toggleMusic() {
         });
 
         /* CountDown Timer */
-        const targetWeddingDate = new Date('October 10, 2026 10:00:00').getTime();
+        // 02 January 2027, 11:00 AM Malaysia time (UTC+8)
+        const targetWeddingDate = new Date('2027-01-02T11:00:00+08:00').getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();
@@ -125,18 +126,19 @@ function toggleMusic() {
 
         /* Generated Download */
         document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+            // Times are in UTC: 11:00 AM - 05:00 PM Malaysia time (UTC+8)
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//Wedding Invitation Template//EN',
+                'PRODID:-//Wedding Invitation//EN',
                 'BEGIN:VEVENT',
-                'UID:wedding-template-20261010@invite.local',
-                'DTSTAMP:20260101T000000Z',
-                'DTSTART:20261010T020000Z',
-                'DTEND:20261010T070000Z',
-                'SUMMARY:Wedding of NAME & NAME',
-                'DESCRIPTION:Kindly join us for the wedding of NAME & NAME.',
-                'LOCATION:VENUE NAME, ADDRESS, STATE, COUNTRY, POSCODE',
+                'UID:wedding-asyerra-junior-20270102@invite.local',
+                'DTSTAMP:20261214T000000Z',
+                'DTSTART:20270102T030000Z',
+                'DTEND:20270102T090000Z',
+                'SUMMARY:Wedding of Nurul Asyerra & Junior Josuah',
+                'DESCRIPTION:Kindly join us for the wedding of Nurul Asyerra & Junior Josuah.',
+                'LOCATION:Dewan Tun Hamdan Tamparuli\\, Jalan Pekan Tamparuli\\, 89250 Tamparuli\\, Sabah\\, Malaysia',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
@@ -144,7 +146,7 @@ function toggleMusic() {
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.setAttribute('download', 'Wedding_Invitation_Template.ics');
+            link.setAttribute('download', 'Wedding_Invitation_Asyerra_Junior.ics');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
