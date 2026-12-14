@@ -571,81 +571,50 @@
         }
 
         /* audio */
-        let audioCtx = null;
         let isMusicPlaying = false;
-        let melodyInterval = null;
-        let noteIndex = 0;
+        let hasStarted = false;
+        const START_TIME = 2.5;
 
-        const softChords = [
-            261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
-            220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63,
-            174.61, 220.00, 261.63, 349.23, 392.00, 349.23, 261.63, 220.00,
-            196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94
-        ];
+// Point this to your local file or external URL
+        const bgMusic = new Audio('music/Love-wave to earth (instrumental).mp3');
+        bgMusic.loop = true;   // Loops automatically when the track ends
+        bgMusic.volume = 0.6;  // Adjust volume (0.0 to 1.0)
 
-        function playSoftChimeNote(freq) {
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-
-            gainNode.gain.setValueAtTime(0.0001, now);
-            gainNode.gain.exponentialRampToValueAtTime(0.07, now + 0.08);
-            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc.start(now);
-            osc.stop(now + 2.3);
-        }
 
         function startAmbientMusic() {
-            try {
-                if (!audioCtx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContext();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                if (isMusicPlaying) return;
+            if (isMusicPlaying) return;
 
-                isMusicPlaying = true;
-                updateMusicUI(true);
-
-                playSoftChimeNote(softChords[noteIndex % softChords.length]);
-                noteIndex++;
-
-                melodyInterval = setInterval(() => {
-                    if (isMusicPlaying) {
-                        playSoftChimeNote(softChords[noteIndex % softChords.length]);
-                        noteIndex++;
-                    }
-                }, 680);
-            } catch (e) {
-                console.warn('Audio unavailable:', e);
+            if(!hasStarted){
+                bgMusic.currentTime = START_TIME;
+                hasStarted = true;
             }
+
+            bgMusic.play()
+                .then(() => {
+                    isMusicPlaying = true;
+                    updateMusicUI(true);
+                })
+                .catch(e => {
+                    console.warn('Audio unavailable:', e);
+                });
         }
 
         function stopAmbientMusic() {
             isMusicPlaying = false;
-            clearInterval(melodyInterval);
+            bgMusic.pause();
+            // bgMusic.currentTime = 0; 
             updateMusicUI(false);
         }
 
-        function toggleMusic() {
-            if (isMusicPlaying) {
-                stopAmbientMusic();
-                showToast('Music paused');
-            } else {
-                startAmbientMusic();
-                showToast('Playing background music');
-            }
-        }
+function toggleMusic() {
+    if (isMusicPlaying) {
+        stopAmbientMusic();
+        showToast('Music paused');
+    } else {
+        startAmbientMusic();
+        showToast('Playing background music');
+    }
+}
 
         function updateMusicUI(playing) {
             const wrapper = document.getElementById('musicIconWrapper');
