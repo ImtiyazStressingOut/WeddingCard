@@ -1,4 +1,4 @@
-required Information
+required Information to complete the wedding card (final touch)
 
 1.bride and groom's name
 2.date of weddings, day
