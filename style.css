@@ -160,3 +160,41 @@ body.cover-locked #mainInvitation {
     box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(68, 43, 29, 0.14);
     will-change: transform;
 }
+
+/* Print / Save as PDF: the whole invitation */
+@page {
+    size: A4 portrait;
+    margin: 10mm 0;
+}
+@media print {
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        animation: none !important;
+        transition: none !important;
+    }
+    body {
+        background: #F7F1EC;
+    }
+    body > *:not(#mainInvitation),
+    .print-hide {
+        display: none !important;
+    }
+    #mainInvitation,
+    .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    #mainInvitation {
+        zoom: 0.85;
+        min-height: 0;
+        padding-bottom: 0;
+        overflow: visible;
+        border: 0;
+        box-shadow: none;
+    }
+    #mainInvitation > section,
+    #mainInvitation > footer {
+        break-inside: avoid;
+    }
+}
