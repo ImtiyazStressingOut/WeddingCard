@@ -101,11 +101,6 @@
                      alt="Template Wedding Card By Imtiyaz" 
                      class="w-full h-auto block object-cover rounded-[22px]">
             </div>
-
-            <button type="button" onclick="window.print()" class="print-hide mt-3 w-full py-3.5 px-6 rounded-full orchid-btn font-sans font-semibold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 shadow-sm active:scale-95 transition cursor-pointer">
-                <i class="fa-solid fa-file-pdf"></i>
-                <span>PRINT / SAVE AS PDF</span>
-            </button>
         </section>
 
         <!-- Formal Invitation and Host -->
@@ -306,6 +301,26 @@
             </div>
         </section>
 
+        <!-- Shown only when printing: what the bottom buttons open -->
+        <section class="print-only px-4 sm:px-5 py-3">
+            <div class="bg-white rounded-[28px] border border-creamLine p-6 mb-3 text-center text-xs text-ink">
+                <h3 class="font-serif italic text-2xl">Direction</h3>
+                <p class="mt-2"><b>Google Maps:</b> <a href="https://maps.app.goo.gl/j4Tv5DbfsWB36MpD6" class="underline text-rose">maps.app.goo.gl/j4Tv5DbfsWB36MpD6</a></p>
+                <p class="mt-2"><b>Waze:</b> <a href="https://waze.com/ul/hw94dvtpvr" class="underline text-rose">waze.com/ul/hw94dvtpvr</a></p>
+            </div>
+            <div class="bg-white rounded-[28px] border border-creamLine p-6 mb-3 text-center text-xs text-ink">
+                <h3 class="font-serif italic text-2xl">Contact</h3>
+                <p class="mt-2"><b>JUNIOR</b> (Groom): <a href="https://wa.me/601114225332">011-1422 5332</a></p>
+                <p class="mt-2"><b>ASYERRA</b> (Bride): <a href="https://wa.me/60128167446">012 816 7446</a></p>
+                <p class="mt-2"><b>MADJUNUN</b> (Bride's father): <a href="https://wa.me/60109105717">010-910 5717</a></p>
+            </div>
+            <div class="bg-white rounded-[28px] border border-creamLine p-6 mb-3 text-center text-xs text-ink">
+                <h3 class="font-serif italic text-2xl">RSVP and Memory</h3>
+                <p class="mt-2"><b>RSVP:</b> <a href="https://forms.gle/CGC2J7mc5xHEtQkc6" class="underline text-rose">forms.gle/CGC2J7mc5xHEtQkc6</a></p>
+                <p class="mt-2"><b>Memory:</b> <a href="https://forms.gle/K77b8VgKAGYCP6Dy5" class="underline text-rose">forms.gle/K77b8VgKAGYCP6Dy5</a></p>
+            </div>
+        </section>
+
         <!-- Footer Signature -->
         <footer class="text-center px-6 pt-6 pb-6">
             <p class="font-script text-5xl text-rose leading-tight">Asyerra &amp; Junior</p>
@@ -318,7 +333,7 @@
 
     <!-- Floating Bottom Nav -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-4 pb-4 pt-1">
-        <div class="bg-white/95 backdrop-blur-md border border-creamLine rounded-full shadow-[0_10px_30px_rgba(92,68,56,0.16)] grid grid-cols-5 py-2.5 px-1">
+        <div class="bg-white/95 backdrop-blur-md border border-creamLine rounded-full shadow-[0_10px_30px_rgba(92,68,56,0.16)] grid grid-cols-6 py-2.5 px-1">
             
             <!-- Direction Button -->
             <button onclick="openModal('directionModal')" class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
@@ -359,6 +374,12 @@
                 <i class="fa-solid fa-camera text-base mb-1"></i>
                 <span class="font-sans text-[10px] tracking-wide font-medium">Memory</span>
             </a>
+
+            <!-- Print / Save as PDF Button -->
+            <button type="button" onclick="printInvitation()" class="flex flex-col items-center justify-center py-1 text-cocoa hover:text-rose active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-print text-base mb-1"></i>
+                <span class="font-sans text-[10px] tracking-wide font-medium">Print</span>
+            </button>
 
         </div>
     </nav>
