@@ -101,6 +101,11 @@
                      alt="Template Wedding Card By Imtiyaz" 
                      class="w-full h-auto block object-cover rounded-[22px]">
             </div>
+
+            <button type="button" onclick="window.print()" class="print-hide mt-3 w-full py-3.5 px-6 rounded-full orchid-btn font-sans font-semibold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 shadow-sm active:scale-95 transition cursor-pointer">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>PRINT / SAVE AS PDF</span>
+            </button>
         </section>
 
         <!-- Formal Invitation and Host -->
@@ -269,7 +274,7 @@
                 </div>
 
                 <!-- Save The Date Actions -->
-                <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="print-hide flex flex-col sm:flex-row gap-2.5">
                     <button id="downloadIcsBtn" class="flex-1 py-3.5 px-4 rounded-full orchid-btn font-sans font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition cursor-pointer">
                         <i class="fa-solid fa-calendar-plus"></i>
                         <span>ADD TO CALENDAR</span>
