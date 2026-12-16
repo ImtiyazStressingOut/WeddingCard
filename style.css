@@ -161,40 +161,109 @@ body.cover-locked #mainInvitation {
     will-change: transform;
 }
 
-/* Print / Save as PDF: the whole invitation */
-@page {
-    size: A4 portrait;
-    margin: 10mm 0;
+.print-only {
+    display: none;
 }
+
+/* Print / Save as PDF: whole invitation on one page.
+   body.printing is used to measure the height first. */
+body.printing * {
+    animation: none !important;
+    transition: none !important;
+}
+body.printing .print-hide,
+body.printing > *:not(#mainInvitation) {
+    display: none !important;
+}
+body.printing .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+}
+body.printing #mainInvitation {
+    opacity: 1 !important;
+    transform: none !important;
+    width: 480px;
+    min-height: 0;
+    padding-bottom: 0;
+    border: 0;
+    box-shadow: none;
+}
+/* Same spacing on phones and computers, so the page height is exact */
+body.printing #mainInvitation > section,
+body.printing #mainInvitation > footer {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+body.printing #mainInvitation > section:first-of-type {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+body.printing #mainInvitation > section:nth-of-type(2) > div {
+    padding: 28px;
+}
+body.printing #tplBrideFull,
+body.printing #tplGroomFull {
+    font-size: 24px;
+    line-height: 1.375;
+}
+
 @media print {
     * {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        animation: none !important;
-        transition: none !important;
     }
-    body {
+    html, body {
+        margin: 0;
+        padding: 0;
         background: #F7F1EC;
     }
-    body > *:not(#mainInvitation),
-    .print-hide {
-        display: none !important;
-    }
-    #mainInvitation,
-    .reveal-section {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-    #mainInvitation {
-        zoom: 0.85;
-        min-height: 0;
-        padding-bottom: 0;
-        overflow: visible;
-        border: 0;
-        box-shadow: none;
-    }
-    #mainInvitation > section,
-    #mainInvitation > footer {
-        break-inside: avoid;
+* {
+    animation: none !important;
+    transition: none !important;
+}
+.print-hide,
+body > *:not(#mainInvitation) {
+    display: none !important;
+}
+.reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+}
+#mainInvitation {
+    opacity: 1 !important;
+    transform: none !important;
+    width: 480px;
+    min-height: 0;
+    padding-bottom: 0;
+    border: 0;
+    box-shadow: none;
+}
+/* Same spacing on phones and computers, so the page height is exact */
+#mainInvitation > section,
+#mainInvitation > footer {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+#mainInvitation > section:first-of-type {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+#mainInvitation > section:nth-of-type(2) > div {
+    padding: 28px;
+}
+#tplBrideFull,
+#tplGroomFull {
+    font-size: 24px;
+    line-height: 1.375;
+}
+}
+
+/* No gap where the calendar buttons are hidden */
+body.printing #countdownGrid {
+    margin-bottom: 0;
+}
+@media print {
+    #countdownGrid {
+        margin-bottom: 0;
     }
 }
