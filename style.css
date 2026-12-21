@@ -267,3 +267,9 @@ body.printing #countdownGrid {
         margin-bottom: 0;
     }
 }
+
+/* Phones: keep text size the same on screen and in print */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
