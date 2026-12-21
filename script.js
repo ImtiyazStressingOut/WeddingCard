@@ -322,7 +322,7 @@ window.onload = function () {
    Margin 0 also removes the browser's date and title line. */
 function setPrintPageSize() {
     document.body.classList.add('printing');
-    const height = Math.ceil(document.getElementById('mainInvitation').getBoundingClientRect().height) + 2;
+    const height = Math.ceil(document.getElementById('mainInvitation').getBoundingClientRect().height) + 24;
     document.body.classList.remove('printing');
 
     let style = document.getElementById('printPageSize');
@@ -331,7 +331,9 @@ function setPrintPageSize() {
         style.id = 'printPageSize';
         document.head.appendChild(style);
     }
-    style.textContent = `@page { size: 480px ${height}px; margin: 0; }`;
+    // The height is locked, so nothing can spill onto a second page
+    style.textContent = `@page { size: 480px ${height}px; margin: 0; }
+@media print { html, body { height: ${height}px !important; overflow: hidden !important; } }`;
 }
 window.addEventListener('beforeprint', setPrintPageSize);
 
