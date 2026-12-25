@@ -188,83 +188,93 @@ body.printing #mainInvitation {
     border: 0;
     box-shadow: none;
 }
-/* Same spacing on phones and computers, so the page height is exact */
-body.printing #mainInvitation > section,
-body.printing #mainInvitation > footer {
-    padding-left: 20px;
-    padding-right: 20px;
-}
-body.printing #mainInvitation > section:first-of-type {
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
-body.printing #mainInvitation > section:nth-of-type(2) > div {
-    padding: 28px;
-}
-body.printing #tplBrideFull,
-body.printing #tplGroomFull {
-    font-size: 24px;
-    line-height: 1.375;
+/* Standard portrait page with minimal margin so the card fills the width */
+@page {
+    size: A4 portrait;
+    margin: 10mm;
 }
 
 @media print {
     * {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
     }
-    html, body {
-        margin: 0;
-        padding: 0;
-        background: #F7F1EC;
-    }
-* {
-    animation: none !important;
-    transition: none !important;
-}
-.print-hide,
-body > *:not(#mainInvitation) {
-    display: none !important;
-}
-.reveal-section {
-    opacity: 1 !important;
-    transform: none !important;
-}
-#mainInvitation {
-    opacity: 1 !important;
-    transform: none !important;
-    width: 480px;
-    min-height: 0;
-    padding-bottom: 0;
-    border: 0;
-    box-shadow: none;
-}
-/* Same spacing on phones and computers, so the page height is exact */
-#mainInvitation > section,
-#mainInvitation > footer {
-    padding-left: 20px;
-    padding-right: 20px;
-}
-#mainInvitation > section:first-of-type {
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
-#mainInvitation > section:nth-of-type(2) > div {
-    padding: 28px;
-}
-#tplBrideFull,
-#tplGroomFull {
-    font-size: 24px;
-    line-height: 1.375;
-}
-}
 
-/* No gap where the calendar buttons are hidden */
-body.printing #countdownGrid {
-    margin-bottom: 0;
-}
-@media print {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #F7F1EC !important;
+    }
+
+    /* Hide floating buttons, overlays, petals, and modals */
+    .print-hide,
+    body > *:not(#mainInvitation) {
+        display: none !important;
+    }
+
+    .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Expand #mainInvitation to fill the full page width (removes empty side space) */
+    #mainInvitation {
+        opacity: 1 !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    /* Put each <section> on its own page and prevent cards from splitting in half */
+    #mainInvitation > section {
+        width: 100% !important;
+        padding: 12px 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+    }
+
+    /* Prevent a blank trailing page after the last section/footer */
+    #mainInvitation > section:last-of-type {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+
+    #mainInvitation > footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        padding-top: 16px !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Keep the hero wedding card image fitting inside Page 1 */
+    #heroCardImg {
+        max-height: 255mm !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        object-fit: contain !important;
+    }
+
+    /* Keep the QR code sized neatly on its page */
+    #bankQrImg {
+        max-height: 150mm !important;
+        width: auto !important;
+        margin: 0 auto !important;
+    }
+
     #countdownGrid {
-        margin-bottom: 0;
+        margin-bottom: 0 !important;
     }
 }
 
