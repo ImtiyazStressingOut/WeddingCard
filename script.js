@@ -332,12 +332,6 @@ function setPrintPageSize() {
         document.head.appendChild(style);
     }
     // The height is locked, so nothing can spill onto a second page
-    style.textContent = `@page { size: 480px ${height}px; margin: 0; }
-@media print { html, body { height: ${height}px !important; overflow: hidden !important; } }`;
-}
-window.addEventListener('beforeprint', setPrintPageSize);
-
-function printInvitation() {
-    setPrintPageSize();
-    window.print();
-}
+    function printInvitation() {
+        window.print();
+    }
